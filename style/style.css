@@ -1,0 +1,152 @@
+/* style/style.css
+   Pega esto tal cual en tu archivo CSS
+*/
+
+/* Variables (las que dejaste) */
+:root {
+  --color-principal: #0b85ff85;   /* Azul translúcido */
+  --color-secundario: #5e5757bd;  /* Gris translúcido */
+  --color-fondo: #000000;         /* Fondo negro */
+  --color-texto: #333333;         /* Texto (tú lo definiste así) */
+  --color-texto-suave: #666666;   /* Texto suave */
+}
+
+/* Base */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Inter', Arial, sans-serif;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+/* HEADER */
+.header {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.04));
+  padding: 2rem 1rem;
+  text-align: center;
+}
+.header h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  color: var(--color-principal);
+}
+.header h2 {
+  margin: 0.2rem 0 0;
+  font-size: 1rem;
+  color: var(--color-texto-suave);
+  font-weight: 400;
+}
+
+/* NAVEGACIÓN */
+.navegacion .menu {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  align-items: center;
+}
+.navegacion a {
+  color: var(--color-texto);
+  text-decoration: none;
+  font-weight: 700;
+  transition: color .18s ease, transform .12s ease;
+}
+.navegacion a:hover {
+  color: var(--color-principal);
+  transform: translateY(-2px);
+}
+
+/* SECCIONES */
+section {
+  padding: 3rem 1.25rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+section h2 {
+  color: var(--color-principal);
+  border-bottom: 2px solid var(--color-principal);
+  display: inline-block;
+  padding-bottom: 0.3rem;
+  margin-bottom: 1rem;
+}
+
+/* PROYECTOS (grid + cards) */
+.lista_proyectos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.proyecto {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.03);
+  padding: 1rem;
+  border-radius: 10px;
+  transition: transform .2s ease, box-shadow .2s ease;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+}
+.proyecto:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.75);
+}
+.proyecto h3 {
+  margin: 0 0 .5rem 0;
+  color: var(--color-texto);
+  font-size: 1.05rem;
+}
+.proyecto p {
+  margin: 0;
+  color: var(--color-texto-suave);
+  font-size: .95rem;
+}
+.proyecto a {
+  display: inline-block;
+  margin-top: .75rem;
+  padding: .45rem .8rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  background: linear-gradient(90deg, rgba(11,133,255,0.95), rgba(11,133,255,0.6));
+  color: #fff; /* texto del botón en blanco para contraste */
+  box-shadow: 0 6px 16px rgba(11,133,255,0.12);
+}
+
+/* CONTACTO */
+.contacto p { color: var(--color-texto); }
+.redes_sociales {
+  list-style: none;
+  padding: 0;
+  margin: .5rem 0 0;
+  display: flex;
+  gap: 1rem;
+}
+.redes_sociales a {
+  color: var(--color-principal);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  background: var(--color-secundario);
+  color: var(--color-texto-suave);
+  padding: 1.5rem;
+  margin-top: 2rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 520px) {
+  .navegacion .menu { gap: 1rem; flex-wrap: wrap; }
+  .header { padding: 1.5rem .75rem; }
+  section { padding: 2rem .75rem; }
+}
